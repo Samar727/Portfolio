@@ -1,176 +1,156 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { RiMenu3Line, RiCloseLine } from 'react-icons/ri';
-
-const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Journey', href: '#journey' },
-  { name: 'GitHub', href: '#github' },
-  { name: 'Contact', href: '#contact' },
-];
+import { useState, useEffect } from 'react';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { navLinks, siteMeta } from '../data/portfolio';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
 
-      // Detect active section on scroll
-      const sections = navItems.map(item => item.href.substring(1));
-      let currentSection = 'home';
-      
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          // If section is near the top of the viewport
-          if (rect.top <= 120 && rect.bottom >= 120) {
-            currentSection = section;
-            break;
-          }
+      const scrollPosition = window.scrollY + 140;
+      let current = '';
+
+      for (const link of navLinks) {
+        const id = link.href.slice(1);
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPosition) {
+          current = id;
         }
       }
-      setActiveSection(currentSection);
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (e, href) => {
+  const handleLinkClick = (e, href) => {
     e.preventDefault();
-    const id = href.substring(1);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      setActiveSection(id);
-      setMobileMenuOpen(false);
+    setMobileOpen(false);
+    const id = href.slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <>
-      <header className="fixed top-0 left-0 w-full z-40 px-4 md:px-8 py-6">
-        <motion.div
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className={`mx-auto max-w-7xl rounded-full transition-all duration-300 glass-card border-white/5 backdrop-blur-md ${
-            scrolled
-              ? 'px-8 py-3 border-indigo-500/20 shadow-lg shadow-indigo-500/5 bg-black/40'
-              : 'px-10 py-5 bg-black/20'
-          } flex items-center justify-between`}
+    <header
+      className={`sticky top-0 z-40 w-full border-b transition-colors duration-200 ${
+        scrolled
+          ? 'bg-[#080808]/92 backdrop-blur-md border-[rgba(148,163,184,0.16)]'
+          : 'bg-[#080808]/75 backdrop-blur-sm border-[rgba(148,163,184,0.08)]'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+        {/* Left: Wordmark */}
+        <a
+          href="#home"
+          onClick={(e) => handleLinkClick(e, '#home')}
+          className="group text-sm sm:text-[15px] font-semibold tracking-[-0.02em] text-[#F5F5F5] hover:text-white transition-colors flex items-center gap-2.5"
         >
-          {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            className="text-2xl font-display font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent hover:scale-105 transition-transform"
-          >
-            SS<span className="text-indigo-400">.</span>
-          </a>
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-sm border border-[rgba(148,163,184,0.28)] bg-[#111318] font-mono text-[10px] font-medium text-[#F5F5F5] group-hover:border-[rgba(148,163,184,0.55)] transition-colors">
+            {siteMeta.monogram}
+          </span>
+          <span>{siteMeta.name}</span>
+        </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center space-x-2 lg:space-x-4">
-            {navItems.map((item) => (
+        {/* Right: Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
               <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors duration-300 ${
-                  activeSection === item.href.substring(1)
-                    ? 'text-white'
-                    : 'text-gray-400 hover:text-white'
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={`relative py-1 text-sm transition-colors duration-150 ${
+                  isActive
+                    ? 'text-[#F5F5F5]'
+                    : 'text-[#94A3B8] hover:text-[#F5F5F5]'
                 }`}
               >
-                {activeSection === item.href.substring(1) && (
+                {link.label}
+                {isActive && (
                   <motion.span
-                    layoutId="activeNavBackground"
-                    className="absolute inset-0 bg-gradient-to-r from-indigo-500/15 to-purple-500/15 border border-indigo-500/30 rounded-full -z-10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    layoutId="navActiveIndicator"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-[2px] h-px bg-[#F5F5F5]"
                   />
                 )}
-                {item.name}
               </a>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Contact CTA Desktop */}
-          <div className="hidden md:block">
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="px-6 py-2.5 text-sm font-semibold rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white shadow-lg shadow-indigo-500/20 hover:scale-105 hover:shadow-cyan-500/25 active:scale-95 transition-all duration-300"
-            >
-              Hire Samar
-            </a>
-          </div>
+        {/* Mobile Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden inline-flex items-center justify-center p-2 -mr-2 text-[#94A3B8] hover:text-[#F5F5F5] transition-colors cursor-pointer"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
-            aria-label="Toggle Menu"
+      {/* Subtle 1px scroll progress bar */}
+      <motion.div
+        style={{ scaleX, transformOrigin: '0% 50%' }}
+        className="absolute bottom-[-1px] left-0 right-0 h-px bg-gradient-to-r from-[#94A3B8]/30 via-[#94A3B8] to-[#F5F5F5]/80 pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            aria-label="Mobile navigation"
+            className="md:hidden overflow-hidden border-t border-[rgba(148,163,184,0.15)] bg-[#0D0D0D]"
           >
-            {mobileMenuOpen ? <RiCloseLine size={24} /> : <RiMenu3Line size={24} />}
-          </button>
-        </motion.div>
-      </header>
-
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-[76px] mx-4 p-6 z-40 rounded-3xl glass-card border-indigo-500/20 shadow-2xl flex flex-col space-y-4 md:hidden"
-          >
-            {navItems.map((item, idx) => (
-              <motion.a
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.05 }}
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
-                className={`py-2 px-4 rounded-xl text-lg font-medium transition-colors ${
-                  activeSection === item.href.substring(1)
-                    ? 'bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-300 border-l-2 border-indigo-500'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                {item.name}
-              </motion.a>
-            ))}
-            <motion.a
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: navItems.length * 0.05 }}
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="w-full text-center py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold shadow-lg shadow-indigo-500/20"
-            >
-              Let's Connect
-            </motion.a>
-          </motion.div>
+            <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`py-3 text-sm border-b border-[rgba(148,163,184,0.08)] last:border-b-0 transition-colors ${
+                      isActive
+                        ? 'text-[#F5F5F5] font-medium'
+                        : 'text-[#94A3B8] hover:text-[#F5F5F5]'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 };
 

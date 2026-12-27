@@ -1,136 +1,63 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from '../components/SectionHeader';
-import { 
-  SiReact, SiNextdotjs, SiTailwindcss, SiHtml5, SiJavascript,
-  SiFlutter, SiNodedotjs, SiExpress, SiFirebase, SiShopify, SiWordpress,
-  SiGit, SiGithub, SiFigma
-} from 'react-icons/si';
-import { FaCss3Alt } from 'react-icons/fa';
-import { FiDatabase } from 'react-icons/fi';
-
-const skillCategories = [
-  {
-    title: 'Frontend Web',
-    color: 'border-indigo-500/20 shadow-indigo-500/5',
-    iconColor: 'text-indigo-400',
-    skills: [
-      { name: 'React.js', level: 95, icon: SiReact },
-      { name: 'Next.js', level: 85, icon: SiNextdotjs },
-      { name: 'Tailwind CSS', level: 95, icon: SiTailwindcss },
-      { name: 'HTML/CSS', level: 95, icon: FaCss3Alt },
-      { name: 'JavaScript', level: 90, icon: SiJavascript },
-    ],
-  },
-
-  {
-    title: 'Mobile Apps',
-    color: 'border-cyan-500/20 shadow-cyan-500/5',
-    iconColor: 'text-cyan-400',
-    skills: [
-      { name: 'Flutter', level: 90, icon: SiFlutter },
-      { name: 'React Native', level: 88, icon: SiReact },
-    ],
-  },
-  {
-    title: 'Backend & APIs',
-    color: 'border-purple-500/20 shadow-purple-500/5',
-    iconColor: 'text-purple-400',
-    skills: [
-      { name: 'Node.js', level: 85, icon: SiNodedotjs },
-      { name: 'Express.js', level: 88, icon: SiExpress },
-      { name: 'Firebase', level: 90, icon: SiFirebase },
-      { name: 'REST APIs', level: 92, icon: FiDatabase },
-    ],
-  },
-  {
-    title: 'CMS & E-Commerce',
-    color: 'border-emerald-500/20 shadow-emerald-500/5',
-    iconColor: 'text-emerald-400',
-    skills: [
-      { name: 'Shopify', level: 85, icon: SiShopify },
-      { name: 'WordPress', level: 90, icon: SiWordpress },
-    ],
-  },
-  {
-    title: 'Tools & Platforms',
-    color: 'border-pink-500/20 shadow-pink-500/5',
-    iconColor: 'text-pink-400',
-    skills: [
-      { name: 'Git', level: 92, icon: SiGit },
-      { name: 'GitHub', level: 95, icon: SiGithub },
-      { name: 'Figma', level: 80, icon: SiFigma },
-    ],
-  },
-];
+import { techCategories } from '../data/portfolio';
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-24 px-4 bg-[#000000] relative">
-      {/* Glow Orbs */}
-      <div className="absolute top-1/3 right-10 w-96 h-96 glow-orb-cyan rounded-full -z-10" />
-      <div className="absolute bottom-1/3 left-10 w-96 h-96 glow-orb-purple rounded-full -z-10" />
+    <section
+      id="stack"
+      className="relative py-24 sm:py-28 bg-subtle-grid border-b border-[rgba(148,163,184,0.15)]"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-radial-slate-soft" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto">
+      <div className="relative max-w-6xl mx-auto px-6 sm:px-8">
         <SectionHeader
-          tag="My Tech Stack"
-          title="Skills & Technologies"
-          subtitle="My curated set of languages, frameworks, environments, and dev tools that enable me to build enterprise-grade apps."
+          index="02"
+          label="Tech Stack"
+          title="Tools and technologies I work with."
+          subtitle="A focused stack across frontend interfaces, backend services, data storage, and commerce tooling."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
-          {skillCategories.map((category, catIdx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[rgba(148,163,184,0.15)] border border-[rgba(148,163,184,0.15)]">
+          {techCategories.map((category, idx) => (
             <motion.div
-              key={catIdx}
-              initial={{ opacity: 0, y: 30 }}
+              key={category.title}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: catIdx * 0.1 }}
-              className={`glass-card p-8 rounded-3xl border ${category.color} flex flex-col justify-start relative overflow-hidden`}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="group bg-[#0D0D0D] hover:bg-[#101216] transition-colors duration-200 p-7 sm:p-9 flex flex-col gap-6"
             >
-              {/* Glowing header banner inside card */}
-              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent" />
-              
-              <h3 className="text-xl font-display font-bold text-white text-left mb-6 tracking-wide">
-                {category.title}
-              </h3>
-
-              <div className="space-y-5">
-                {category.skills.map((skill, skillIdx) => {
-                  const Icon = skill.icon;
-                  return (
-                    <div key={skillIdx} className="flex flex-col text-left space-y-1.5 group">
-                      
-                      {/* Name & Percent Row */}
-                      <div className="flex justify-between items-center text-sm">
-                        <div className="flex items-center gap-2">
-                          <span className={`transition-transform duration-300 group-hover:rotate-12 ${category.iconColor}`}>
-                            <Icon className="w-4.5 h-4.5" />
-                          </span>
-                          <span className="text-gray-200 font-medium group-hover:text-white transition-colors">
-                            {skill.name}
-                          </span>
-                        </div>
-                        <span className="text-gray-400 font-mono text-xs font-semibold">
-                          {skill.level}%
-                        </span>
-                      </div>
-
-                      {/* Progress Bar Track */}
-                      <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden relative">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1.2, ease: 'easeOut', delay: skillIdx * 0.1 }}
-                          className={`h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 shadow-[0_0_8px_rgba(99,102,241,0.5)]`}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="font-mono text-[11px] text-[#94A3B8]/65 tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <span className="h-px w-4 bg-[rgba(148,163,184,0.2)]" aria-hidden="true" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]/70 tabular-nums">
+                      {String(category.items.length).padStart(2, '0')} items
+                    </span>
+                  </div>
+                  <h3 className="text-base font-semibold tracking-[-0.01em] text-[#F5F5F5]">
+                    {category.title}
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
+                    {category.description}
+                  </p>
+                </div>
               </div>
 
+              <div className="flex flex-wrap gap-2">
+                {category.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-sm bg-[#111318] border border-[rgba(148,163,184,0.14)] font-mono text-xs text-[#F5F5F5]/90 hover:border-[rgba(148,163,184,0.42)] hover:text-white transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
