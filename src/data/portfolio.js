@@ -14,10 +14,17 @@ import astro5 from '../assets/project images/astro5.jpg';
 import astro6 from '../assets/project images/astro6.jpg';
 import astro7 from '../assets/project images/astro7.jpg';
 
-import imgBroadcastly from '../assets/project images/Screenshot 2026-05-27 155542.png';
-import imgQuickShare from '../assets/project images/Screenshot 2026-05-27 155607.png';
+import imgAstroplusPartner from '../assets/project images/Astroplus Partner.jpeg';
+import imgBroadcastly from '../assets/project images/Broadcastly.png';
+import imgQuickShare from '../assets/project images/QuickShare.png';
 import imgTvayi from '../assets/project images/tvayi.png';
 import imgTatsat from '../assets/project images/tat sat.png';
+import imgAiEngage from '../assets/project images/Aiengage.png';
+import imgTaxSync from '../assets/project images/Taxsync.png';
+import imgDropPass from '../assets/project images/Droppass.png';
+import imgFootFusion from '../assets/project images/Footfusion.png';
+import imgSonyVision from '../assets/project images/Sonyvision cctv.png';
+import imgAnkitPortfolio from '../assets/project images/AnkitSaini Portfolio.png';
 
 export const siteMeta = {
   name: 'Samar Saini',
@@ -25,7 +32,7 @@ export const siteMeta = {
   role: 'Full Stack Developer',
   subRole: 'Web & Mobile Engineering',
   location: 'Jaipur, Rajasthan, India',
-  education: 'BCA 2nd Year, University Commerce College',
+  education: 'BCA 1st Year, University Commerce College',
   availability: 'Available for freelance & roles',
   email: 'samarsaini727@gmail.com',
   github: 'https://github.com/Samar727',
@@ -120,6 +127,98 @@ export const projects = [
     isMobileShot: false,
   },
   {
+    id: 'aiengage',
+    title: 'AiEngage',
+    category: 'Web',
+    subtitle: 'WhatsApp Cloud API Marketing Platform',
+    description:
+      'SaaS web platform built around the official WhatsApp Cloud API for automated campaigns, chatbots, link generation, and customer support.',
+    tech: ['React.js', 'WhatsApp Cloud API', 'Node.js', 'Tailwind CSS'],
+    features: [
+      'Embedded signup for WhatsApp Cloud API',
+      'Automated campaign delivery and open-rate tracking',
+      'Chatbot and customer support workflow tools',
+      'Pricing, link generator, and dashboard views',
+    ],
+    github: null,
+    live: 'https://aiengage-frontend.vercel.app/',
+    images: [imgAiEngage],
+    isMobileShot: false,
+  },
+  {
+    id: 'taxsync',
+    title: 'TaxSync',
+    category: 'Web',
+    subtitle: 'GST & E-Commerce Accounting Cloud',
+    description:
+      'Compliance and accounting web platform designed to convert multi-channel e-commerce orders into structured GSTR-1 reports and Tally XML vouchers.',
+    tech: ['React.js', 'Node.js', 'REST APIs', 'Tailwind CSS'],
+    features: [
+      'Order ingestion across Amazon, Flipkart, and Meesho',
+      'Automated 3-way reconciliation workflow',
+      'GSTR-1 auto-segregation summaries',
+      'Tally Prime XML voucher export preview',
+    ],
+    github: null,
+    live: null,
+    images: [imgTaxSync],
+    isMobileShot: false,
+  },
+  {
+    id: 'droppass',
+    title: 'DropPass',
+    category: 'Web',
+    subtitle: 'Secure Password-Protected File Sharing',
+    description:
+      'Minimal file-sharing web application featuring drag-and-drop uploads and password-gated file access for quick, private transfers.',
+    tech: ['React.js', 'Node.js', 'Tailwind CSS'],
+    features: [
+      'Drag-and-drop and browse upload zone',
+      'File name and password access portal',
+      'Clean dark-mode upload interface',
+    ],
+    github: null,
+    live: 'https://droppass-filetransfer.vercel.app/',
+    images: [imgDropPass],
+    isMobileShot: false,
+  },
+  {
+    id: 'sonyvision',
+    title: 'Sony Vision CCTV',
+    category: 'Web',
+    subtitle: 'Security & Surveillance Business Website',
+    description:
+      'Lead-generation website for a Jaipur CCTV installation business featuring product ranges, service breakdowns, site-visit booking, and WhatsApp support.',
+    tech: ['React.js', 'Tailwind CSS', 'Responsive UI'],
+    features: [
+      'Free site-visit booking CTA flow',
+      'Direct phone and WhatsApp floating actions',
+      'Camera range and service highlights showcase',
+    ],
+    github: null,
+    live: 'https://sonyvision.vercel.app/',
+    images: [imgSonyVision],
+    isMobileShot: false,
+  },
+  {
+    id: 'ankit-portfolio',
+    title: 'Ankit Saini Portfolio',
+    category: 'Web',
+    subtitle: 'Mobile Engineer Personal Portfolio',
+    description:
+      'Dark minimal portfolio website showcasing a Flutter and Android/iOS developer with skills, project metrics, resume access, and contact links.',
+    tech: ['React.js', 'Tailwind CSS', 'Responsive UI'],
+    features: [
+      'Minimal floating pill navigation',
+      'Developer experience and project highlights',
+      'Resume and project showcase CTAs',
+    ],
+    github: null,
+    live: 'https://ankitsaini-nine.vercel.app/',
+    images: [imgAnkitPortfolio],
+    isMobileShot: false,
+  },
+  {
     id: 'payzen',
     title: 'Payzen App',
     category: 'Mobile',
@@ -153,8 +252,27 @@ export const projects = [
       'Responsive cross-platform interface',
     ],
     github: 'https://github.com/Samar727',
-    live: null,
+    live: 'https://play.google.com/store/apps/details?id=com.astro.pulse&hl=en_IN',
     images: [astro1, asto2, astro3, astro4, astro5, astro6, astro7],
+    isMobileShot: true,
+  },
+  {
+    id: 'astroplus-partner',
+    title: 'Astroplus Partner',
+    category: 'Mobile',
+    subtitle: 'Partner Dashboard & Earnings App',
+    description:
+      'Companion mobile partner dashboard for astrologers to track wallet balance, request withdrawals, toggle live chat/call availability, and monitor earnings.',
+    tech: ['Flutter', 'Dart', 'REST APIs'],
+    features: [
+      'Live wallet balance with withdraw and history actions',
+      'Chat and call availability toggles',
+      'Rating, experience, and per-minute rate summary cards',
+      'Requests, earnings, chat, and profile navigation',
+    ],
+    github: null,
+    live: 'https://play.google.com/store/apps/details?id=com.astroplus.partner&hl=en_IN',
+    images: [imgAstroplusPartner],
     isMobileShot: true,
   },
   {
@@ -195,12 +313,30 @@ export const projects = [
     images: [imgTatsat],
     isMobileShot: false,
   },
+  {
+    id: 'footfusion',
+    title: 'FootFusion',
+    category: 'Shopify',
+    subtitle: 'Footwear E-Commerce Storefront',
+    description:
+      'Clean footwear e-commerce storefront with seasonal hero banners, men and women collections, and a structured new-arrivals product grid.',
+    tech: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
+    features: [
+      'Full-width hero carousel for featured launches',
+      'Categorized Men, Women, and Collection navigation',
+      'Responsive new-arrivals product showcase',
+    ],
+    github: null,
+    live: 'https://footfusionfrontend.vercel.app/',
+    images: [imgFootFusion],
+    isMobileShot: false,
+  },
 ];
 
 export const experience = [
   {
     period: '2026',
-    role: 'BCA 2nd Year Student',
+    role: 'BCA 1st Year Student',
     company: 'University Commerce College',
     summary:
       'Strengthening computer science fundamentals in data structures, database design, and object-oriented programming alongside active client and product builds.',

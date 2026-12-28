@@ -22,7 +22,7 @@ function App() {
           <About />
           <Skills />
           <Projects />
-          <Journey />
+          {/* <Journey /> */}
           <Contact />
         </main>
 
